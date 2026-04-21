@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript基础知识练习</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #555;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .result {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #4CAF50;
+            font-family: monospace;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript基础知识练习</h1>
+    
+    <div class="section">
+        <h2>1. 变量定义</h2>
+        <p>使用var、let、const定义变量</p>
+        <button onclick="testVariables()">测试变量定义</button>
+        <div id="variablesResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>2. 变量类型</h2>
+        <p>测试不同的变量类型</p>
+        <button onclick="testVariableTypes()">测试变量类型</button>
+        <div id="typesResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>3. 表达式</h2>
+        <p>测试算术、逻辑和比较表达式</p>
+        <button onclick="testExpressions()">测试表达式</button>
+        <div id="expressionsResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>4. 流程控制</h2>
+        <p>测试if-else、switch和循环</p>
+        <button onclick="testFlowControl()">测试流程控制</button>
+        <div id="flowResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>5. 函数</h2>
+        <p>测试函数定义和调用</p>
+        <button onclick="testFunctions()">测试函数</button>
+        <div id="functionsResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>与Claude code的对话笔记</h2>
+        <div class="result">
+            <h3>对话内容：</h3>
+            <p>Q: 如何在HTML中添加JavaScript代码？</p>
+            <p>A: 可以在HTML文件中使用<script>标签来添加JavaScript代码，标签可以放在<head>或<body>部分。</p>
+            <p>Q: JavaScript中的变量定义有哪些方式？</p>
+            <p>A: JavaScript中可以使用var、let、const来定义变量，其中var是函数作用域，let和const是块级作用域。</p>
+            <p>Q: JavaScript中的数据类型有哪些？</p>
+            <p>A: JavaScript中的数据类型包括：字符串(String)、数字(Number)、布尔值(Boolean)、对象(Object)、数组(Array)、空值(null)、未定义(undefined)、Symbol、BigInt。</p>
+            <p>Q: 如何在JavaScript中实现流程控制？</p>
+            <p>A: JavaScript中可以使用if-else语句、switch语句、for循环、while循环、do-while循环等来实现流程控制。</p>
+            <p>Q: 如何定义和调用函数？</p>
+            <p>A: 可以使用function关键字定义函数，也可以使用箭头函数。函数定义后可以通过函数名加括号来调用。</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. 变量定义
+        function testVariables() {
+            var varVariable = "这是var变量";
+            let letVariable = "这是let变量";
+            const constVariable = "这是const变量";
+            
+            document.getElementById('variablesResult').innerHTML = 
+                "var变量: " + varVariable + "<br>" +
+                "let变量: " + letVariable + "<br>" +
+                "const变量: " + constVariable;
+        }
+        
+        // 2. 变量类型
+        function testVariableTypes() {
+            let stringType = "字符串";
+            let numberType = 123;
+            let booleanType = true;
+            let objectType = {name: "张三", age: 20};
+            let arrayType = [1, 2, 3, 4, 5];
+            let nullType = null;
+            let undefinedType = undefined;
+            
+            document.getElementById('typesResult').innerHTML = 
+                "字符串类型: " + typeof stringType + "<br>" +
+                "数字类型: " + typeof numberType + "<br>" +
+                "布尔类型: " + typeof booleanType + "<br>" +
+                "对象类型: " + typeof objectType + "<br>" +
+                "数组类型: " + typeof arrayType + "<br>" +
+                "null类型: " + typeof nullType + "<br>" +
+                "undefined类型: " + typeof undefinedType;
+        }
+        
+        // 3. 表达式
+        function testExpressions() {
+            let a = 10;
+            let b = 5;
+            
+            let arithmetic = a + b + " (加法)";
+            let comparison = (a > b) + " (比较)";
+            let logical = (a > 0 && b > 0) + " (逻辑)";
+            
+            document.getElementById('expressionsResult').innerHTML = 
+                "算术表达式: " + arithmetic + "<br>" +
+                "比较表达式: " + comparison + "<br>" +
+                "逻辑表达式: " + logical;
+        }
+        
+        // 4. 流程控制
+        function testFlowControl() {
+            let result = "";
+            
+            // if-else
+            let num = 7;
+            if (num > 5) {
+                result += "if-else: 数字大于5<br>";
+            } else {
+                result += "if-else: 数字小于等于5<br>";
+            }
+            
+            // switch
+            let day = 3;
+            switch (day) {
+                case 1:
+                    result += "switch: 星期一<br>";
+                    break;
+                case 2:
+                    result += "switch: 星期二<br>";
+                    break;
+                case 3:
+                    result += "switch: 星期三<br>";
+                    break;
+                default:
+                    result += "switch: 其他<br>";
+            }
+            
+            // for循环
+            result += "for循环: ";
+            for (let i = 1; i <= 5; i++) {
+                result += i + " ";
+            }
+            result += "<br>";
+            
+            document.getElementById('flowResult').innerHTML = result;
+        }
+        
+        // 5. 函数
+        function testFunctions() {
+            // 函数声明
+            function add(a, b) {
+                return a + b;
+            }
+            
+            // 箭头函数
+            const multiply = (a, b) => a * b;
+            
+            let result = "函数声明结果: " + add(5, 3) + "<br>";
+            result += "箭头函数结果: " + multiply(5, 3);
+            
+            document.getElementById('functionsResult').innerHTML = result;
+        }
+    </script>
+</body>
+</html>
